@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#10251f">
+	<meta name="description" content="Explorez la Coupe du monde 2030 entre le Maroc, l’Espagne et le Portugal : histoire, culture et conseils pratiques.">
+	<title>Coupe 2030 — Trois pays, une passion</title>
+	<style>
+		:root {
+			--ink: #20342d;
+			--muted: #68756c;
+			--cream: #f7f0e2;
+			--paper: #fffaf0;
+			--green: #124a3b;
+			--lime: #e5bc69;
+			--orange: #b94f37;
+			--line: rgba(32, 52, 45, .16);
+			--serif: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+		}
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+		body { margin: 0; color: var(--ink); background: var(--cream); font-family: Arial, Helvetica, sans-serif; }
+		a { color: inherit; text-decoration: none; }
+		.topline { height: 10px; background: repeating-conic-gradient(from 22.5deg at 50% 50%, rgba(255,255,255,.42) 0deg 22.5deg, transparent 22.5deg 45deg) 0 0 / 18px 18px, linear-gradient(90deg, #a83e32 0 33.3%, #f2d58f 33.3% 36%, #fffaf0 36% 64%, #d4a84e 64% 66.7%, #08734d 66.7%); }
+		header { position: sticky; top: 0; z-index: 20; background: rgba(247,240,226,.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+		.nav-wrap { max-width: 1240px; min-height: 76px; margin: auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+		.brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 800; letter-spacing: .1em; white-space: nowrap; }
+		.brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--lime); border-radius: 11px 11px 50% 50%; color: var(--lime); background: var(--green); box-shadow: inset 0 0 0 3px rgba(229,188,105,.16); font-family: var(--serif); font-size: 18px; }
+		nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 27px); }
+		nav a { color: #48534d; font-size: 12px; font-weight: 700; transition: color .2s; }
+		nav a:hover, nav a:focus-visible { color: var(--orange); }
+		.menu-button { display: none; border: 0; background: none; font-size: 24px; cursor: pointer; }
+		.hero { position: relative; min-height: 620px; overflow: hidden; color: #fffaf0; background-color: #103f34; background-image: url("https://upload.wikimedia.org/wikipedia/commons/c/c2/2026_%28365_Challenge%29_-_Day_187_-_Jemaa_el-fnaa_square_with_evening_market%2C_Marrakech%2C_Morocco_2010_-_Flickr_-_ambabheg.jpg"); background-position: center 52%; background-size: cover; background-repeat: no-repeat; }
+		.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,28,21,.91), rgba(7,28,21,.66) 48%, rgba(7,28,21,.32)), repeating-conic-gradient(from 22.5deg at 50% 50%, rgba(229,188,105,.12) 0deg 22.5deg, transparent 22.5deg 45deg) 0 0 / 88px 88px, radial-gradient(ellipse at 82% 25%, rgba(229,188,105,.2), transparent 35%); }
+		.hero::after { content: "2030"; position: absolute; right: -24px; bottom: -105px; color: rgba(229,188,105,.1); font: 900 clamp(180px, 32vw, 440px)/1 Arial, sans-serif; letter-spacing: -.09em; }
+		.hero-inner { position: relative; z-index: 1; width: min(1240px, 100%); min-height: 620px; margin: auto; padding: 110px 28px 80px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+		.hero-inner::before { content: ""; position: absolute; z-index: 0; top: 8%; right: 8%; width: clamp(190px, 34vw, 430px); height: 83%; border: 1px solid rgba(229,188,105,.45); border-bottom: 0; border-radius: 50% 50% 0 0; box-shadow: inset 0 0 0 10px rgba(229,188,105,.08), inset 0 0 0 11px rgba(229,188,105,.28), 0 0 40px rgba(229,188,105,.08); pointer-events: none; }
+		.hero-inner > * { position: relative; z-index: 1; }
+		.eyebrow { display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: .18em; font-weight: 700; font-size: 11px; }
+		.eyebrow::before { content: ""; width: 30px; height: 2px; background: var(--lime); }
+		h1 { max-width: 780px; margin: 23px 0 20px; font: 500 clamp(54px, 8.5vw, 108px)/.95 var(--serif); letter-spacing: -.055em; }
+		h1 em { color: var(--lime); font-weight: 400; }
+		.hero-copy { max-width: 530px; color: rgba(255,250,240,.82); font-size: 17px; line-height: 1.7; }
+		.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+		.photo-credit { font-size: 10px; line-height: 1.5; }
+		.photo-credit a { text-decoration: underline; text-underline-offset: 3px; }
+		.hero-credit { margin: 18px 0 0; color: rgba(255,250,240,.75); }
+		.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 20px; border: 1px solid rgba(255,250,240,.55); border-radius: 2px 12px 2px 12px; font-size: 12px; font-weight: 700; transition: transform .2s, background .2s; }
+		.button:hover { transform: translateY(-2px); background: rgba(255,255,255,.12); }
+		.button.primary { border-color: var(--lime); color: #24352e; background: var(--lime); }
+		.hero-note { position: absolute; right: 28px; bottom: 38px; z-index: 2; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.83); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+		.flags { display: flex; gap: 5px; }
+		.flags i { position: relative; display: block; width: 25px; height: 17px; overflow: hidden; border: 1px solid rgba(255,255,255,.7); box-shadow: 0 1px 5px rgba(0,0,0,.2); }
+		.flags i:nth-child(1) { display: grid; place-items: center; color: #08734d; background: #c33b35; }
+		.flags i:nth-child(1)::after { content: "★"; font: 10px/1 Arial, sans-serif; }
+		.flags i:nth-child(2) { background: linear-gradient(to bottom, #aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%); }
+		.flags i:nth-child(3) { background: linear-gradient(90deg, #08734d 0 40%, #da291c 40%); }
+		main { overflow: hidden; }
+		.intro { max-width: 1240px; margin: auto; padding: 90px 28px 84px; display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; align-items: start; }
+		.section-label { color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+		h2 { margin: 12px 0 18px; font: 500 clamp(36px, 5vw, 58px)/1.04 var(--serif); letter-spacing: -.04em; }
+		.intro p, .content-copy { color: var(--muted); font-size: 15px; line-height: 1.85; }
+		.intro strong { color: var(--ink); }
+		.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 29px; }
+		.stat { padding-top: 15px; border-top: 1px solid var(--line); }
+		.stat b { display: block; font: 500 29px var(--serif); }
+		.stat span { color: var(--muted); font-size: 11px; }
+		.story { padding: 82px 28px; color: #fffaf0; background-color: #124a3b; background-image: repeating-conic-gradient(from 22.5deg at 50% 50%, rgba(229,188,105,.08) 0deg 22.5deg, transparent 22.5deg 45deg) 0 0 / 96px 96px, linear-gradient(135deg, #103f34, #164f40 68%, #245c49); }
+		.story-inner { max-width: 1240px; margin: auto; display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
+		.story h2 { color: white; }
+		.story .content-copy { color: rgba(255,255,255,.71); }
+		.story .section-label { color: var(--lime); }
+		.story-card { padding: 28px 30px; border: 1px solid rgba(229,188,105,.4); border-top: 3px solid var(--lime); background: rgba(255,255,255,.045); }
+		.story-card h3 { margin: 0 0 14px; font: 500 25px var(--serif); }
+		.story-card p { margin: 0; color: rgba(255,255,255,.73); font-size: 14px; line-height: 1.8; }
+		.timeline { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+		.timeline div { padding-top: 13px; border-top: 2px solid var(--lime); }
+		.timeline b { display: block; margin-bottom: 6px; color: var(--lime); font: 500 21px var(--serif); }
+		.timeline span { color: rgba(255,255,255,.72); font-size: 11px; line-height: 1.5; }
+		.culture { max-width: 1240px; margin: auto; padding: 92px 28px; }
+		.section-head { max-width: 690px; margin-bottom: 36px; }
+		.section-head p { color: var(--muted); line-height: 1.7; }
+		.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+		.card { position: relative; min-height: 285px; padding: 26px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; color: white; background: var(--green); border-radius: 90px 90px 2px 2px; }
+		.card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,24,18,.9), rgba(9,24,18,.08) 80%); transition: opacity .25s; }
+		.card:hover::before { opacity: .8; }
+		.card:nth-child(1) { background-image: linear-gradient(0deg, rgba(9,24,18,.38), rgba(9,24,18,.12)), url("https://upload.wikimedia.org/wikipedia/commons/1/14/Mosqu%C3%A9e_de_la_Koutoubia_-_marakesh.jpg"); background-position: center; background-size: cover; }
+		.card:nth-child(2) { background: linear-gradient(140deg,#d9dfc9,#477b70 54%,#163e49); }
+		.card:nth-child(3) { background: linear-gradient(140deg,#a83e32,#d49a58 60%,#265648); }
+		.card-art { position: absolute; top: 18px; right: 25px; color: rgba(255,255,255,.57); font: 140px/.9 var(--serif); }
+		.card > *:not(.card-art) { position: relative; z-index: 1; }
+		.card small { margin-bottom: 10px; color: #f1cf82; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+		.card h3 { margin: 0 0 9px; font: 500 28px var(--serif); }
+		.card p { max-width: 320px; margin: 0; color: rgba(255,255,255,.78); font-size: 13px; line-height: 1.6; }
+		.card-credit { margin-top: 12px; color: rgba(255,255,255,.8); }
+		.heritage { padding: 80px 28px; background: #eee5d3; }
+		.heritage-inner { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 65px; align-items: center; }
+		.heritage-visual { position: relative; min-height: 360px; margin: 0; overflow: hidden; border: 1px solid rgba(185,79,55,.28); border-radius: 180px 180px 2px 2px; background: #a94332; }
+		.heritage-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+		.heritage-visual::before, .heritage-visual::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.45); transform: rotate(45deg); }
+		.heritage-visual::before, .heritage-visual::after { z-index: 1; pointer-events: none; }
+		.heritage-visual::before { width: 240px; height: 240px; top: 38px; left: 18%; }
+		.heritage-visual::after { width: 160px; height: 160px; top: 78px; left: 31%; }
+		.heritage-visual figcaption { position: absolute; right: 0; bottom: 0; left: 0; z-index: 2; padding: 34px 20px 16px; color: white; background: linear-gradient(transparent, rgba(13,31,24,.82)); font: 500 22px var(--serif); }
+		.heritage-visual .photo-credit { display: block; margin-top: 5px; font: 10px/1.5 Arial, Helvetica, sans-serif; color: rgba(255,255,255,.82); }
+		.heritage-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+		.heritage-list div { padding-top: 13px; border-top: 1px solid var(--line); }
+		.heritage-list b { display: block; margin-bottom: 6px; font: 500 18px var(--serif); }
+		.heritage-list span { color: var(--muted); font-size: 12px; line-height: 1.6; }
+		.city-showcase { max-width: 1240px; margin: auto; padding: 0 28px 92px; }
+		.city-showcase-inner { padding: 32px 28px 10px; border: 1px solid var(--line); background: rgba(255,250,240,.8); }
+		.city-showcase .section-head { margin-bottom: 20px; }
+		.city-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+		.city-card { overflow: hidden; border: 1px solid var(--line); background: var(--paper); transition: transform .2s, box-shadow .2s; }
+		.city-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(32,52,45,.08); }
+		.city-card img { display: block; width: 100%; height: 170px; object-fit: cover; }
+		.city-card-content { padding: 16px 18px 20px; }
+		.city-card small { color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+		.city-card h3 { margin: 8px 0 8px; font: 500 24px/1.1 var(--serif); }
+		.city-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+		.city-card a { display: inline-block; margin-top: 14px; color: var(--green); font-size: 12px; font-weight: 700; }
+		.practical { max-width: 1240px; margin: auto; padding: 92px 28px; }
+		.practical-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+		.tip { padding: 23px; border: 1px solid var(--line); border-top: 2px solid var(--lime); background: var(--paper); transition: transform .2s, box-shadow .2s; }
+		.tip:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(32,52,45,.08); }
+		.tip .icon { display: block; margin-bottom: 17px; color: var(--orange); font-size: 22px; }
+		.tip h3 { margin: 0 0 9px; font: 500 20px var(--serif); }
+		.tip p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+		.note { margin-top: 20px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+		.about { padding: 70px 28px; color: white; background: #18352d; }
+		.about-inner { max-width: 1240px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+		.about h2 { margin-bottom: 8px; font-size: 40px; }
+		.about p { max-width: 600px; margin: 0; color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.7; }
+		footer { padding: 24px 28px; color: rgba(255,250,240,.68); background: #18352d; border-top: 1px solid rgba(229,188,105,.3); font-size: 11px; }
+		.footer-inner { max-width: 1240px; margin: auto; display: flex; justify-content: space-between; gap: 15px; }
+		@media (max-width: 900px) {
+			nav { gap: 12px; }
+			nav a { font-size: 10px; }
+			.intro, .story-inner, .heritage-inner { gap: 35px; }
+			.practical-grid { grid-template-columns: repeat(2, 1fr); }
+		}
+		@media (max-width: 680px) {
+			.nav-wrap { min-height: 66px; padding: 0 20px; }
+			.menu-button { display: block; color: var(--ink); }
+			nav { position: absolute; top: 65px; left: 0; right: 0; display: none; padding: 14px 20px 20px; flex-direction: column; align-items: stretch; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line); }
+			nav.open { display: flex; }
+			nav a { padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; }
+			.hero, .hero-inner { min-height: 570px; }
+			.hero-inner { padding: 90px 22px 100px; }
+			.hero-inner::before { top: 7%; right: 5%; width: min(58vw, 260px); height: 78%; opacity: .7; }
+			.hero-note { right: 22px; bottom: 24px; }
+			.intro, .story-inner, .heritage-inner { grid-template-columns: 1fr; }
+			.intro { padding: 65px 22px; }
+			.story, .culture, .heritage, .practical { padding: 65px 22px; }
+			.cards { grid-template-columns: 1fr; }
+			.card { min-height: 235px; }
+			.heritage-visual { min-height: 270px; }
+			.about-inner { align-items: flex-start; flex-direction: column; }
+			.footer-inner { flex-direction: column; }
+		}
+		@media (max-width: 420px) {
+			.stats { gap: 9px; }
+			.stat b { font-size: 24px; }
+			.practical-grid, .heritage-list { grid-template-columns: 1fr; }
+			.timeline { gap: 9px; }
+			.timeline span { font-size: 10px; }
+		}
+		@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+	</style>
+</head>
+<body>
+	<div class="topline" aria-hidden="true"></div>
+	<header>
+		<div class="nav-wrap">
+			<a class="brand" href="#accueil" aria-label="Coupe 2030, accueil"><span class="brand-mark">30</span> COUPE 2030</a>
+			<button class="menu-button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation">☰</button>
+			<nav id="navigation" aria-label="Navigation principale">
+				<a href="#accueil">Accueil</a>
+				<a href="#histoire">Histoire</a>
+				<a href="musee-football-maroc.html">Musée du football</a>
+				<a href="#culture">Art &amp; culture</a>
+				<a href="villes-maroc.html">Villes du Maroc</a>
+				<a href="regions-maroc.html">Régions et traditions</a>
+				<a href="art-marocain.html">Art marocain</a>
+				<a href="musique-marocaine.html">Musique marocaine</a>
+				<a href="diversite-musicale.html">Écouter les musiques</a>
+				<a href="#patrimoine">Patrimoine</a>
+				<a href="#pratique">Infos pratiques</a>
+				<a href="#monuments">Monuments</a>
+				<a href="a-propos.html">À propos</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero" id="accueil">
+			<div class="hero-inner">
+				<div class="eyebrow">Marrakech · patrimoine vivant</div>
+				<h1>L’âme du Maroc.<br><em>L’art de vivre.</em></h1>
+				<p class="hero-copy">Des ruelles de la médina aux lanternes de Jemaa el-Fna, découvrez les portes sculptées, les mosaïques et l’hospitalité qui font la beauté du Maroc.</p>
+				<div class="hero-actions">
+					<a class="button primary" href="#culture">Explorer la culture <span aria-hidden="true">&nbsp;↗</span></a>
+					<a class="button" href="#patrimoine">Découvrir le patrimoine</a>
+				</div>
+				<p class="photo-credit hero-credit">Photo de Jemaa el-Fna : Forbes Johnston · <a href="https://commons.wikimedia.org/wiki/File:2026_(365_Challenge)_-_Day_187_-_Jemaa_el-fnaa_square_with_evening_market,_Marrakech,_Morocco_2010_-_Flickr_-_ambabheg.jpg" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+			</div>
+			<div class="hero-note"><span class="flags" role="img" aria-label="Drapeaux du Maroc, de l’Espagne et du Portugal"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span> Trois cultures à découvrir</div>
+		</section>
+
+		<section class="intro" aria-labelledby="intro-title">
+			<div>
+				<div class="section-label">Un rendez-vous historique</div>
+				<h2 id="intro-title">Le monde du football, à la croisée des cultures.</h2>
+			</div>
+			<div>
+				<p>La Coupe du monde 2030 réunira <strong>le Maroc, l’Espagne et le Portugal</strong>, avec des célébrations du centenaire également prévues en Amérique du Sud. Une édition tournée vers le partage, la découverte et les rencontres.</p>
+				<p>De l’Atlantique à la Méditerranée, partez à la découverte de destinations riches en paysages, en saveurs et en patrimoine. Ce site est votre carnet d’inspiration pour préparer l’aventure.</p>
+				<div class="stats">
+					<div class="stat"><b>3</b><span>pays hôtes principaux</span></div>
+					<div class="stat"><b>2</b><span>continents réunis</span></div>
+					<div class="stat"><b>100</b><span>ans de Coupe du monde</span></div>
+				</div>
+			</div>
+		</section>
+
+		<section class="story" id="histoire">
+			<div class="story-inner">
+				<div>
+					<div class="section-label">Histoire</div>
+					<h2>Un siècle de football. Une fête pour le monde.</h2>
+				</div>
+				<div>
+					<p class="content-copy">La première Coupe du monde s’est tenue en Uruguay en 1930. Pour son centenaire, le tournoi revient aux sources avec des rencontres commémoratives en Uruguay, en Argentine et au Paraguay, avant une édition organisée principalement au Maroc, en Espagne et au Portugal.</p>
+					<div class="story-card">
+						<h3>Un événement, des histoires sans frontières</h3>
+						<p>Les villes hôtes accueilleront supporters et visiteurs autour d’une même passion. Les calendriers détaillés, les stades et les modalités d’accès seront à vérifier auprès des organisateurs à l’approche du tournoi.</p>
+						<div class="timeline">
+							<div><b>1930</b><span>La première Coupe du monde en Uruguay</span></div>
+							<div><b>2030</b><span>Le centenaire du tournoi mondial</span></div>
+							<div><b>3 pays</b><span>Maroc, Espagne et Portugal à l’honneur</span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="culture" id="culture">
+			<div class="section-head">
+				<div class="section-label">Art &amp; culture</div>
+				<h2>Trois escales, mille façons de vivre.</h2>
+				<p>Au-delà des matchs, laissez-vous guider par les traditions, les cuisines et les rythmes de chaque destination.</p>
+			</div>
+			<div class="cards">
+				<article class="card"><span class="card-art" aria-hidden="true">ع</span><small>Maroc</small><h3>Couleurs &amp; hospitalité</h3><p>Médinas animées, artisanat délicat, thé à la menthe et cuisine généreuse.</p><a class="photo-credit card-credit" href="https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_de_la_Koutoubia_-_marakesh.jpg" target="_blank" rel="noopener noreferrer">Mosquée Koutoubia · Baca12 · CC BY-SA 4.0</a></article>
+				<article class="card"><span class="card-art" aria-hidden="true">♪</span><small>Portugal</small><h3>Saudade &amp; océan</h3><p>Azulejos, fado, villages côtiers et une gastronomie tournée vers l’Atlantique.</p></article>
+				<article class="card"><span class="card-art" aria-hidden="true">✦</span><small>Espagne</small><h3>Énergie &amp; créativité</h3><p>Places vivantes, architecture singulière et traditions régionales hautes en couleur.</p></article>
+			</div>
+			<p><a class="button" href="art-marocain.html">Explorer les arts du Maroc <span aria-hidden="true">↗</span></a></p>
+			<p><a class="button" href="musique-marocaine.html">Découvrir la musique marocaine <span aria-hidden="true">↗</span></a></p>
+			<p><a class="button" href="diversite-musicale.html">Écouter la diversité musicale <span aria-hidden="true">↗</span></a></p>
+		</section>
+
+		<section class="city-showcase" id="villes">
+			<div class="city-showcase-inner">
+				<div class="section-head">
+					<div class="section-label">Villes du Maroc</div>
+					<h2>Chaque ville a son identité.</h2>
+					<p>Des grandes métropoles aux cités historiques, découvrez les trésors de chaque destination marocaine.</p>
+				</div>
+				<div class="city-grid">
+					<article class="city-card">
+						<a href="ville.html?city=casablanca" aria-label="Ouvrir la page de Casablanca">
+							<img src="https://images.unsplash.com/photo-1549187774-b4e9b0445b41?auto=format&fit=crop&w=900&q=80" alt="Casablanca" loading="lazy">
+						</a>
+						<div class="city-card-content">
+							<small>Casablanca</small>
+							<h3>Casablanca</h3>
+							<p>Le cœur économique du Maroc, entre boulevard, architecture moderne et corniche.</p>
+							<a href="ville.html?city=casablanca">Voir la ville →</a>
+						</div>
+					</article>
+					<article class="city-card">
+						<img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=80" alt="Marrakech" loading="lazy">
+						<div class="city-card-content">
+							<small>Marrakech</small>
+							<h3>Marrakech</h3>
+							<p>Palais, jardins et souks aux mille saveurs dans la cité impériale.</p>
+							<a href="ville.html?city=marrakech">Voir la ville →</a>
+						</div>
+					</article>
+					<article class="city-card">
+						<img src="https://images.unsplash.com/photo-1505761671935-60a3ffac1f85?auto=format&fit=crop&w=900&q=80" alt="Rabat" loading="lazy">
+						<div class="city-card-content">
+							<small>Rabat</small>
+							<h3>Rabat</h3>
+							<p>La capitale administrative, avec ses monuments, ses boulevards et sa côte.</p>
+							<a href="ville.html?city=rabat">Voir la ville →</a>
+						</div>
+					</article>
+					<article class="city-card">
+						<img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=80" alt="Fès" loading="lazy">
+						<div class="city-card-content">
+							<small>Fès</small>
+							<h3>Fès</h3>
+							<p>Une médina millénaire, des souks historiques et une culture profondément vivante.</p>
+							<a href="ville.html?city=fes">Voir la ville →</a>
+						</div>
+					</article>
+				</div>
+				<p><a class="button primary" href="villes-maroc.html">Voir toutes les villes du Maroc</a></p>
+			</div>
+		</section>
+
+		<section class="heritage" id="patrimoine">
+			<div class="heritage-inner">
+				<figure class="heritage-visual">
+					<img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Bahia_Palace_Marrakech_carved_door_and_stained_glass_window.webp" alt="Porte en cèdre sculpté, vitrail et zellige au palais Bahia de Marrakech" loading="lazy" decoding="async">
+					<figcaption>Le palais Bahia · Marrakech<a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Bahia_Palace_Marrakech_carved_door_and_stained_glass_window.webp" target="_blank" rel="noopener noreferrer">Photo : Bahiapalace · CC BY 4.0</a></figcaption>
+				</figure>
+				<div>
+					<div class="section-label">Patrimoine &amp; monuments</div>
+					<h2 id="monuments">Des lieux qui racontent le monde.</h2>
+					<p class="content-copy">Chaque étape offre un patrimoine unique, entre cités historiques, architecture contemporaine et paysages classés. Prenez le temps de visiter au-delà des stades.</p>
+					<div class="heritage-list">
+						<div><b>Maroc</b><span>Médinas historiques, jardins et kasbahs.</span></div>
+						<div><b>Portugal</b><span>Quartiers anciens, palais et façades d’azulejos.</span></div>
+						<div><b>Espagne</b><span>Ensembles monumentaux et architecture moderne.</span></div>
+						<div><b>À explorer</b><span>Musées, marchés et itinéraires locaux.</span></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="practical" id="pratique">
+			<div class="section-head">
+				<div class="section-label">Infos pratiques</div>
+				<h2>Voyagez l’esprit léger.</h2>
+				<p>Quelques repères pour organiser un séjour agréable. Les informations officielles sur les billets et les matchs seront publiées par les organisateurs.</p>
+			</div>
+			<div class="practical-grid">
+				<article class="tip"><span class="icon" aria-hidden="true">✈</span><h3>Déplacements</h3><p>Comparez les trajets entre villes et pays. Vérifiez les horaires et les conditions de transport avant le départ.</p></article>
+				<article class="tip"><span class="icon" aria-hidden="true">⌂</span><h3>Hébergement</h3><p>Réservez auprès de prestataires fiables et consultez les conditions d’annulation.</p></article>
+				<article class="tip"><span class="icon" aria-hidden="true">▣</span><h3>Billetterie</h3><p>Utilisez uniquement les canaux officiels. Méfiez-vous des offres non vérifiées et des reventes suspectes.</p></article>
+				<article class="tip"><span class="icon" aria-hidden="true">◎</span><h3>Avant de partir</h3><p>Vérifiez les formalités d’entrée, les conseils aux voyageurs et votre couverture santé.</p></article>
+			</div>
+			<p class="note">Les dates, villes hôtes, horaires et informations de billetterie peuvent évoluer. Consultez les sources officielles de la FIFA et des autorités locales pour les dernières mises à jour.</p>
+		</section>
+
+		<section class="about" id="apropos">
+			<div class="about-inner">
+				<div><div class="section-label">À propos</div><h2>Un guide pour les curieux.</h2><p>Découvrez le contenu, les objectifs du projet et sa développeuse sur notre page de présentation. Ce site est indépendant et n’est pas un site officiel de la FIFA ni des pays hôtes.</p></div>
+				<a class="button" href="a-propos.html">En savoir plus →</a>
+			</div>
+		</section>
+	</main>
+	<footer><div class="footer-inner"><span>© 2025 · Coupe 2030 — Guide découverte</span><span>Maroc · Espagne · Portugal</span></div></footer>
+	<script>
+		const menuButton = document.querySelector('.menu-button');
+		const navigation = document.querySelector('#navigation');
+		menuButton.addEventListener('click', () => {
+			const isOpen = navigation.classList.toggle('open');
+			menuButton.setAttribute('aria-expanded', String(isOpen));
+			menuButton.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+		});
+		navigation.addEventListener('click', event => {
+			if (event.target.closest('a')) {
+				navigation.classList.remove('open');
+				menuButton.setAttribute('aria-expanded', 'false');
+				menuButton.setAttribute('aria-label', 'Ouvrir le menu');
+			}
+		});
+
+		document.querySelectorAll('.city-card').forEach(card => {
+			const img = card.querySelector('img');
+			const title = (card.querySelector('h3') || card.querySelector('h2'))?.textContent.trim().toLowerCase();
+			if (!img || !title) return;
+			const slug = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-').replace(/[^a-z-]/g, '');
+			const link = document.createElement('a');
+			link.href = `ville.html?city=${slug}`;
+			link.setAttribute('aria-label', `Ouvrir la page de ${title}`);
+			link.appendChild(img.cloneNode(true));
+			img.replaceWith(link);
+		});
+	</script>
+</body>
+</html>
